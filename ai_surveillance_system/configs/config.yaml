@@ -1,0 +1,37 @@
+project:
+  name: ai_surveillance_system
+  seed: 42
+
+data:
+  raw_videos_dir: dataset/raw_videos
+  frames_dir: dataset/frames
+  processed_dir: dataset/processed
+  classes: [Normal, Fighting, Robbery]
+  image_size: 224
+  seq_len: 16
+  stride: 10
+
+training:
+  batch_size: 8
+  epochs: 20
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  early_stopping_patience: 5
+  num_workers: 2
+  model_path: models/activity_model.pth
+
+detection:
+  yolo_model: yolov8n.pt
+  conf_threshold: 0.35
+  iou_threshold: 0.45
+  allowed_classes: [person, backpack, car, bus, truck, motorcycle, bicycle]
+
+tracking:
+  max_missing: 30
+  iou_match_threshold: 0.3
+
+inference:
+  alert_classes: [Fighting, Robbery]
+  suspicious_threshold: 0.65
+  output_video: outputs/annotated_output.mp4
+  restricted_zone: []
